@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExamPortal — Online Examination System</title>
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- =====================================================
+       LANDING PAGE — Role selection (Faculty / Student)
+       ===================================================== -->
+  <div id="landing" class="page active">
+    <div class="logo">
+      <span class="logo-dot"></span>
+      EXAMPORTAL
+    </div>
+    <h1 class="hero-title">Smart Online<br />Examination</h1>
+    <p class="hero-sub">
+      A seamless platform for faculty to create exams and students to take
+      them — with instant auto-correction.
+    </p>
+    <div class="role-cards">
+      <div class="role-card faculty" onclick="showPage('faculty-login')">
+        <div class="role-icon">🎓</div>
+        <h3>Faculty</h3>
+        <p>Create &amp; manage exams, view results</p>
+      </div>
+      <div class="role-card student" onclick="showPage('student-login')">
+        <div class="role-icon">📝</div>
+        <h3>Student</h3>
+        <p>Take exams &amp; get instant results</p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- =====================================================
+       FACULTY LOGIN
+       ===================================================== -->
+  <div id="faculty-login" class="page">
+    <button class="back-btn" onclick="showPage('landing')">← Back</button>
+    <div class="auth-wrap">
+      <div class="auth-box">
+        <h2>Faculty Login</h2>
+        <p class="sub">Sign in to manage your exams</p>
+
+        <!-- Alert shown on login failure -->
+        <div id="faculty-login-alert"></div>
+
+        <div class="form-group">
+          <label for="fl-email">Email</label>
+          <input type="email" id="fl-email" placeholder="faculty@university.edu" />
+        </div>
+        <div class="form-group">
+          <label for="fl-pass">Password</label>
+          <input type="password" id="fl-pass" placeholder="••••••••" />
+        </div>
+
+        <button class="btn btn-primary" onclick="facultyLogin()">Sign In →</button>
+
+        <hr class="divider" />
+        <p style="text-align:center;color:var(--muted);font-size:0.85rem;">
+          Don't have an account?
+          <button class="btn btn-ghost" onclick="showPage('faculty-register')">Register</button>
+        </p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- =====================================================
+       FACULTY REGISTER
+       ===================================================== -->
+  <div id="faculty-register" class="page">
+    <button class="back-btn" onclick="showPage('faculty-login')">← Back</button>
+    <div class="auth-wrap">
+      <div class="auth-box">
+        <h2>Register as Faculty</h2>
+        <p class="sub">Create your faculty account</p>
+
+        <div id="faculty-reg-alert"></div>
+
+        <div class="form-group">
+          <label for="fr-name">Full Name</label>
+          <input type="text" id="fr-name" placeholder="Dr. John Smith" />
+        </div>
+        <div class="form-group">
+          <label for="fr-email">Email</label>
+          <input type="email" id="fr-email" placeholder="faculty@university.edu" />
+        </div>
+        <div class="form-group">
+          <label for="fr-dept">Department</label>
+          <input type="text" id="fr-dept" placeholder="Computer Science" />
+        </div>
+        <div class="form-group">
+          <label for="fr-pass">Password</label>
+          <input type="password" id="fr-pass" placeholder="Create a password" />
+        </div>
+
+        <button class="btn btn-primary" onclick="facultyRegister()">Create Account →</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- =====================================================
+       STUDENT LOGIN
+       ===================================================== -->
+  <div id="student-login" class="page">
+    <button class="back-btn" onclick="showPage('landing')">← Back</button>
+    <div class="auth-wrap">
+      <div class="auth-box">
+        <h2>Student Login</h2>
+        <p class="sub">Sign in to take your exam</p>
+
+        <div id="student-login-alert"></div>
+
+        <div class="form-group">
+          <label for="sl-email">Email</label>
+          <input type="email" id="sl-email" placeholder="student@university.edu" />
+        </div>
+        <div class="form-group">
+          <label for="sl-pass">Password</label>
+          <input type="password" id="sl-pass" placeholder="••••••••" />
+        </div>
+
+        <button class="btn btn-primary" onclick="studentLogin()">Sign In →</button>
+
+        <hr class="divider" />
+        <p style="text-align:center;color:var(--muted);font-size:0.85rem;">
+          New student?
+          <button class="btn btn-ghost" onclick="showPage('student-register')">Register</button>
+        </p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- =====================================================
+       STUDENT REGISTER
+       ===================================================== -->
+  <div id="student-register" class="page">
+    <button class="back-btn" onclick="showPage('student-login')">← Back</button>
+    <div class="auth-wrap">
+      <div class="auth-box">
+        <h2>Student Registration</h2>
+        <p class="sub">Create your student account</p>
+
+        <div id="student-reg-alert"></div>
+
+        <div class="form-group">
+          <label for="sr-name">Full Name</label>
+          <input type="text" id="sr-name" placeholder="Alice Johnson" />
+        </div>
+        <div class="form-group">
+          <label for="sr-id">Student ID</label>
+          <input type="text" id="sr-id" placeholder="STU-2024-001" />
+        </div>
+        <div class="form-group">
+          <label for="sr-email">Email</label>
+          <input type="email" id="sr-email" placeholder="student@university.edu" />
+        </div>
+        <div class="form-group">
+          <label for="sr-pass">Password</label>
+          <input type="password" id="sr-pass" placeholder="Create a password" />
+        </div>
+
+        <button class="btn btn-primary" onclick="studentRegister()">Create Account →</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- =====================================================
+       FACULTY DASHBOARD
+       ===================================================== -->
+  <div id="faculty-dashboard" class="page">
+    <div class="dash-layout">
+
+      <!-- Sidebar navigation -->
+      <aside class="sidebar">
+        <div class="sidebar-logo">⚡ ExamPortal</div>
+
+        <!-- Logged-in user info -->
+        <div class="sidebar-user">
+          <div class="avatar faculty" id="f-avatar">F</div>
+          <div class="info">
+            <div class="name" id="f-name">Faculty</div>
+            <div class="role">Faculty</div>
+          </div>
+        </div>
+
+        <!-- Navigation links -->
+        <button class="nav-item active" onclick="fTab('overview')">
+          <span class="icon">📊</span> Overview
+        </button>
+        <button class="nav-item" onclick="fTab('create')">
+          <span class="icon">➕</span> Create Exam
+        </button>
+        <button class="nav-item" onclick="fTab('exams')">
+          <span class="icon">📋</span> My Exams
+        </button>
+        <button class="nav-item" onclick="fTab('results')">
+          <span class="icon">📈</span> Student Results
+        </button>
+
+        <div class="sidebar-footer">
+          <button class="nav-item" onclick="logout()">
+            <span class="icon">🚪</span> Logout
+          </button>
+        </div>
+      </aside>
+
+      <!-- Dynamic content injected by faculty.js -->
+      <main class="main" id="faculty-main"></main>
+    </div>
+  </div>
+
+
+  <!-- =====================================================
+       STUDENT DASHBOARD
+       ===================================================== -->
+  <div id="student-dashboard" class="page">
+    <div class="dash-layout">
+
+      <!-- Sidebar navigation -->
+      <aside class="sidebar">
+        <div class="sidebar-logo">⚡ ExamPortal</div>
+
+        <!-- Logged-in user info -->
+        <div class="sidebar-user">
+          <div class="avatar student" id="s-avatar">S</div>
+          <div class="info">
+            <div class="name" id="s-name">Student</div>
+            <div class="role">Student</div>
+          </div>
+        </div>
+
+        <!-- Navigation links -->
+        <button class="nav-item active" onclick="sTab('exams')">
+          <span class="icon">📝</span> Available Exams
+        </button>
+        <button class="nav-item" onclick="sTab('results')">
+          <span class="icon">🏆</span> My Results
+        </button>
+
+        <div class="sidebar-footer">
+          <button class="nav-item" onclick="logout()">
+            <span class="icon">🚪</span> Logout
+          </button>
+        </div>
+      </aside>
+
+      <!-- Dynamic content injected by student.js -->
+      <main class="main" id="student-main"></main>
+    </div>
+  </div>
+
+
+  <!-- =====================================================
+       EXAM TAKING PAGE
+       ===================================================== -->
+  <div id="exam-page" class="page">
+
+    <!-- Sticky top bar with exam info and timer -->
+    <div class="exam-header-bar">
+      <div>
+        <div style="font-family:var(--font-display);font-weight:700;font-size:1.1rem" id="exam-title-bar">
+          Exam
+        </div>
+        <div style="color:var(--muted);font-size:0.8rem" id="exam-meta-bar"></div>
+      </div>
+      <div id="exam-timer" class="timer">--:--</div>
+      <button class="btn btn-success" onclick="confirmSubmit()">Submit Exam ✓</button>
+    </div>
+
+    <!-- Answered questions progress bar -->
+    <div class="progress-bar">
+      <div class="progress-fill" id="exam-progress" style="width:0%"></div>
+    </div>
+
+    <!-- Question and navigation area -->
+    <div class="question-area">
+      <div id="question-container"></div>
+
+      <div class="q-nav">
+        <button class="btn btn-secondary" id="prev-btn" onclick="prevQ()">← Prev</button>
+        <div class="q-dots" id="q-dots"></div>
+        <button class="btn btn-secondary" id="next-btn" onclick="nextQ()">Next →</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- =====================================================
+       RESULT PAGE
+       ===================================================== -->
+  <div id="result-page" class="page">
+    <button class="back-btn" onclick="showPage('student-dashboard');sTab('results')">
+      ← Dashboard
+    </button>
+    <!-- Result content injected by exam.js -->
+    <div class="result-wrap" id="result-content"></div>
+  </div>
+
+
+  <!-- =====================================================
+       SUBMIT CONFIRMATION MODAL
+       ===================================================== -->
+  <div class="modal-overlay" id="submit-modal">
+    <div class="modal">
+      <h3>Submit Exam?</h3>
+      <p id="submit-modal-msg">
+        Are you sure you want to submit? You cannot change answers after submission.
+      </p>
+      <div class="modal-btns">
+        <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+        <button class="btn btn-success" onclick="submitExam()">Submit Now</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- =====================================================
+       JAVASCRIPT — loaded in dependency order
+       ===================================================== -->
+  <script src="js/db.js"></script>      <!-- Data layer & localStorage helpers -->
+  <script src="js/auth.js"></script>    <!-- Navigation & login / register logic -->
+  <script src="js/faculty.js"></script> <!-- Faculty dashboard & exam builder -->
+  <script src="js/student.js"></script> <!-- Student dashboard & result viewer -->
+  <script src="js/exam.js"></script>    <!-- Exam engine, timer, scoring -->
+
+</body>
+</html>
